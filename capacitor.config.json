@@ -6,7 +6,7 @@
     "SplashScreen": {
       "launchShowDuration": 600,
       "launchAutoHide": true,
-      "backgroundColor": "#284a41",
+      "backgroundColor": "#1b1b1d",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false
     },
