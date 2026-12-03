@@ -1,0 +1,10 @@
+node_modules/
+android/
+www/libs/
+www/fonts/poppins-*
+*.aab
+*.apk
+*.keystore
+*.jks
+local.properties
+.env

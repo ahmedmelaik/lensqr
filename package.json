@@ -1,0 +1,30 @@
+{
+  "name": "qr-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "libs": "node scripts/copy-libs.js",
+    "setup": "npm run libs && npx cap add android && node scripts/patch-manifest.js && npx cap sync android",
+    "sync": "npm run libs && node scripts/patch-manifest.js && npx cap sync android",
+    "open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "qr-code-styling": "1.5.0",
+    "jsqr": "1.4.0",
+    "bwip-js": "4.5.1",
+    "@zxing/library": "0.21.3",
+    "@capacitor/app-launcher": "^8.0.0",
+    "@fontsource/poppins": "^5.0.0",
+    "@capacitor/splash-screen": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

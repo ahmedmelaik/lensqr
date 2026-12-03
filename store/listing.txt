@@ -1,0 +1,23 @@
+=== Play Store listing (copy/paste) ===
+Title (max 30 chars):  lens Qr - Barcode Scanner
+Short description (max 80), EN: Scan & create QR codes and barcodes fast. Share text to get a QR instantly.
+Short description (max 80), AR: امسح وأنشئ أكواد QR والباركود بسرعة، وحوّل أي نص مشارك إلى كود فوراً.
+
+Full description (EN):
+lens Qr is a fast, clean QR code and barcode scanner and generator.
+
+• Scan QR codes and barcodes with the camera or from an image
+• Create QR codes for text, links, Wi-Fi, phone, SMS, email, WhatsApp and contacts
+• Create barcodes: Code 128, EAN-13, EAN-8, UPC, Code 39, Data Matrix, PDF417, Aztec and more
+• Ready-made themes, colors, gradients, cute icons and your own logo in the center
+• Share any text from another app and get a QR code instantly
+• Quick Settings tile and home-screen widget for one-tap scanning
+• Scan history and "My Codes" saved on your device
+• Product barcodes: see product info and search for it in local stores
+• Arabic, English, French, Spanish, Portuguese, German and Turkish
+The app contains no ads.
+
+الوصف الكامل (AR): ماسح ومنشئ أكواد QR والباركود سريع ونظيف. امسح بالكاميرا أو من صورة، أنشئ أكواداً لكل الأنواع بثيمات وألوان وأيقونات وشعارك، حوّل أي نص مشارك من تطبيق آخر لكود فوراً، وأضف أيقونة في إعدادات أندرويد السريعة وويدجت على الشاشة الرئيسية. السجل والأكواد المحفوظة على جهازك. يحتوي التطبيق على إعلانات.
+
+Category: Tools        Content rating: Everyone (answer the questionnaire honestly)
+Target audience: 13+ (NOT under 13)       Contains ads: No
