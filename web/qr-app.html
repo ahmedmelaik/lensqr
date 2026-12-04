@@ -116,7 +116,6 @@ nav{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));left:50%;t
 @keyframes fin{from{opacity:0}to{opacity:1}}
 section:not(.hide){animation:fin .2s ease-out both}
 .btn,.pill,.tile{transition:background-color .2s,color .2s}
-.btn:active,.pill:active{opacity:.75}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .hero{padding:18px 12px 54px}
 .frame{width:min(100%,400px)}
@@ -190,6 +189,16 @@ html[data-icons=solid] nav .pill.on .ic svg{stroke:var(--onac);fill:var(--onac)}
 .onb .dots i{width:8px;height:8px;border-radius:99px;background:var(--bd);transition:all .25s}
 .onb .dots i.on{width:24px;background:var(--ac)}
 .onb .nx{border:0;border-radius:999px;padding:15px;font:inherit;font-size:16px;font-weight:600;background:var(--ac);color:var(--onac);cursor:pointer}
+/* NoteMe-style press: bounce + fill growing from the middle */
+@keyframes boing{0%{transform:scale(.78)}30%{transform:scale(1.08)}50%{transform:scale(.96)}70%{transform:scale(1.02)}85%{transform:scale(.995)}100%{transform:scale(1)}}
+.bn{animation:boing .55s linear}
+button,.tile{position:relative;isolation:isolate}
+nav .pill,nav .pill.on{background:transparent!important}
+nav .pill::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--ac);transform:scale(0);opacity:0;transition:transform .26s cubic-bezier(.4,0,.2,1),opacity .2s;z-index:-1}
+nav .pill.on::before{transform:scale(1);opacity:1}
+nav .pill:not(.on){box-shadow:none!important}
+.btn::after,.hb::after,.lyc::after,.onb .nx::after,.lgm button::after{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;transform:scale(0);transition:transform .26s cubic-bezier(.4,0,.2,1),opacity .26s;z-index:-1;pointer-events:none}
+.pf::after{opacity:.2;transform:scale(1)}
 .sws{flex-wrap:wrap}.sws>span{flex:1 0 100%}
 .lgm .swc{width:26px;height:26px;flex:0 0 26px;padding:0;border-radius:50%;justify-content:center}
 .lgm .lyc{width:44px;height:34px;flex:0 0 44px;padding:0;justify-content:center}
@@ -855,6 +864,10 @@ function takeShared(){
   }catch(e){return false}
 }
 window.onSharedText=()=>takeShared()||takeAction();
+document.addEventListener("click",e=>{const b=e.target.closest("button,.tile");if(!b||b.disabled)return;
+ b.classList.remove("bn");void b.offsetWidth;b.classList.add("bn");
+ if(!b.classList.contains("pill")&&!b.classList.contains("swc")){b.classList.add("pf");clearTimeout(b._pt);b._pt=setTimeout(()=>b.classList.remove("pf"),380)}},true);
+document.addEventListener("animationend",e=>{if(e.animationName==="boing")e.target.classList.remove("bn")});
 const FIRST=(()=>{try{return !localStorage.getItem("onb")}catch(e){return false}})();
 function showOnb(){
   const SL=[["scan","امسح أي كود","وجّه الكاميرا نحو أي QR أو باركود وسيتم التعرف عليه فوراً، أو اختر صورة من المعرض."],
