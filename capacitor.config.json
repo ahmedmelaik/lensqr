@@ -4,7 +4,7 @@
   "webDir": "www",
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 150,
+      "launchShowDuration": 0,
       "launchAutoHide": true,
       "backgroundColor": "#0b0714",
       "androidScaleType": "CENTER_CROP",

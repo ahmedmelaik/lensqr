@@ -166,7 +166,7 @@ if (fs.existsSync(sty)) {
   let s = fs.readFileSync(sty, "utf8");
   const tag = '<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">';
   if (s.includes(tag) && !s.includes("windowSplashScreenBackground")) {
-    s = s.replace(tag, tag + '\n        <item name="windowSplashScreenBackground">#0b0714</item>');
+    s = s.replace(tag, tag + '\n        <item name="windowSplashScreenBackground">#0b0714</item>\n        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>');
     fs.writeFileSync(sty, s);
     console.log("Splash background color set");
   }
@@ -411,4 +411,6 @@ if (fs.existsSync(gradleApp)) {
 }
 
 require("./make-assets.js")(base + "/res");
+// Android 12+ system splash shows only a plain colour; the animated splash is drawn by the web app
+fs.writeFileSync(base + "/res/drawable/splash_blank.xml", '<?xml version="1.0" encoding="utf-8"?>\n<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#00000000" /><size android:width="1dp" android:height="1dp" /></shape>\n');
 require("./theme-icons.js")(base + "/res", base + "/AndroidManifest.xml");
