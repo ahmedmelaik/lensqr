@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 
-const BG = [0x28, 0x4a, 0x41];
+const BG = [0x1b, 0x1b, 0x1d];
 const CT = new Uint32Array(256).map((_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc = (b) => { let c = 0xffffffff; for (const x of b) c = CT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
 function chunk(t, d) {
@@ -59,15 +59,14 @@ module.exports = function (res) {
   let n = 0;
   for (const f of walk(res).filter((f) => path.basename(f) === "splash.png")) {
     const b = fs.readFileSync(f), w = b.readUInt32BE(16), h = b.readUInt32BE(20), c = canvas(w, h, BG), u = Math.min(w, h);
-    blit(c, art, w / 2, h / 2, Math.round(u * 0.5));
     fs.writeFileSync(f, encode(w, h, c.d)); n++;
   }
   const D = { mdpi: [48, 108], hdpi: [72, 162], xhdpi: [96, 216], xxhdpi: [144, 324], xxxhdpi: [192, 432] };
   for (const [k, [s, fg]] of Object.entries(D)) {
     const dir = path.join(res, "mipmap-" + k); fs.mkdirSync(dir, { recursive: true });
-    const ic = canvas(s, s, BG); blit(ic, logo, s / 2, s / 2, Math.round(s * 0.8));
+    const ic = canvas(s, s, BG); blit(ic, logo, s / 2, s / 2, Math.round(s * 0.56));
     fs.writeFileSync(path.join(dir, "ic_launcher.png"), encode(s, s, ic.d));
-    const rd = canvas(s, s, BG); blit(rd, logo, s / 2, s / 2, Math.round(s * 0.74)); roundMask(rd);
+    const rd = canvas(s, s, BG); blit(rd, logo, s / 2, s / 2, Math.round(s * 0.5)); roundMask(rd);
     fs.writeFileSync(path.join(dir, "ic_launcher_round.png"), encode(s, s, rd.d));
     const f = canvas(fg, fg); blit(f, logo, fg / 2, fg / 2, Math.round(fg * 0.62));
     fs.writeFileSync(path.join(dir, "ic_launcher_foreground.png"), encode(fg, fg, f.d));

@@ -75,6 +75,12 @@ public class MainActivity extends BridgeActivity {
     }
 
     @JavascriptInterface
+    public void setIcon(String theme) {
+      if (theme == null || !theme.matches("[a-z]+")) return;
+      getSharedPreferences("lensqr", MODE_PRIVATE).edit().putString("icon_want", theme).apply();
+    }
+
+    @JavascriptInterface
     public String action() {
       String a = action;
       action = null;
@@ -102,6 +108,30 @@ public class MainActivity extends BridgeActivity {
     setIntent(intent);
     read(intent);
     push(100);
+  }
+
+  // switch the launcher icon only when the app goes to the background, so it is not closed
+  @Override
+  public void onStop() {
+    super.onStop();
+    android.content.SharedPreferences sp = getSharedPreferences("lensqr", MODE_PRIVATE);
+    String want = sp.getString("icon_want", null), cur = sp.getString("icon_cur", "status");
+    if (want == null || want.equals(cur)) return;
+    String[] all = {"status", "calm", "ocean", "sunset", "lavender", "night", "casino", "spin"};
+    android.content.pm.PackageManager pm = getPackageManager();
+    boolean known = false;
+    for (String t : all) if (t.equals(want)) known = true;
+    if (!known) return;
+    try {
+      pm.setComponentEnabledSetting(new android.content.ComponentName(this, getPackageName() + ".Icon" + Character.toUpperCase(want.charAt(0)) + want.substring(1)),
+        android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+      for (String t : all) {
+        if (t.equals(want)) continue;
+        pm.setComponentEnabledSetting(new android.content.ComponentName(this, getPackageName() + ".Icon" + Character.toUpperCase(t.charAt(0)) + t.substring(1)),
+          android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED, android.content.pm.PackageManager.DONT_KILL_APP);
+      }
+      sp.edit().putString("icon_cur", want).apply();
+    } catch (Exception ignored) {}
   }
 
   private void push(int delay) {
@@ -136,7 +166,7 @@ if (fs.existsSync(sty)) {
   let s = fs.readFileSync(sty, "utf8");
   const tag = '<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">';
   if (s.includes(tag) && !s.includes("windowSplashScreenBackground")) {
-    s = s.replace(tag, tag + '\n        <item name="windowSplashScreenBackground">#284a41</item>');
+    s = s.replace(tag, tag + '\n        <item name="windowSplashScreenBackground">#1b1b1d</item>');
     fs.writeFileSync(sty, s);
     console.log("Splash background color set");
   }
@@ -147,7 +177,7 @@ if (fs.existsSync(strs)) {
   fs.writeFileSync(strs, fs.readFileSync(strs, "utf8").replace(/(<string name="app_name">)[^<]*/, "$1" + name).replace(/(<string name="title_activity_main">)[^<]*/, "$1" + name));
 }
 const bgc = base + "/res/values/ic_launcher_background.xml";
-if (fs.existsSync(bgc)) fs.writeFileSync(bgc, fs.readFileSync(bgc, "utf8").replace(/#[0-9A-Fa-f]{6}/, "#284A41"));
+if (fs.existsSync(bgc)) fs.writeFileSync(bgc, fs.readFileSync(bgc, "utf8").replace(/#[0-9A-Fa-f]{6}/, "#1B1B1D"));
 
 const pkg = cfg.appId;
 const put = (p, c) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); };
@@ -381,3 +411,4 @@ if (fs.existsSync(gradleApp)) {
 }
 
 require("./make-assets.js")(base + "/res");
+require("./theme-icons.js")(base + "/res", base + "/AndroidManifest.xml");
