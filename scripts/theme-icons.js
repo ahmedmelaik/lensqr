@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const THEMES = {
+  aura: ["#140A26", "#C69BFF"],
   status: ["#1B1B1D", "#FFB08A"],
   calm: ["#284A41", "#F0A36C"],
   ocean: ["#17465B", "#8FD8F2"],
@@ -13,7 +14,7 @@ const THEMES = {
   casino: ["#2A1050", "#FBBF24"],
   spin: ["#1E1B6B", "#34D77B"],
 };
-const DEFAULT = "status";
+const DEFAULT = "aura";
 const LIGHT = "#F5F1EE";
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 

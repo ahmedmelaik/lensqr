@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script>(function(){var S={ar:1,en:1,fr:1,es:1,pt:1,de:1,tr:1},s="";try{s=localStorage.getItem("lang")||""}catch(e){}var c=S[s]?s:"";if(!c){var l=((navigator.languages&&navigator.languages[0])||navigator.language||"en").slice(0,2).toLowerCase();c=S[l]?l:"en"}try{var th=localStorage.getItem("theme");if(th===null||th==="game")th="status";if(/^(ocean|sunset|lavender|night|casino|spin|status)$/.test(th)){document.documentElement.setAttribute("data-theme",th);var ic={casino:"glow",spin:"solid",status:"thin"}[th];if(ic)document.documentElement.setAttribute("data-icons",ic)}}catch(e){}try{var ly=localStorage.getItem("layout");if(ly===null||ly==="floating")ly="cam";if(/^(floating|dash|cam)$/.test(ly))document.documentElement.setAttribute("data-layout",ly)}catch(e){}window.LANGC=c;window.LSET=S[s]?s:"";document.documentElement.lang=c;document.documentElement.dir=c==="ar"?"rtl":"ltr"})()</script>
+<script>(function(){var S={ar:1,en:1,fr:1,es:1,pt:1,de:1,tr:1},s="";try{s=localStorage.getItem("lang")||""}catch(e){}var c=S[s]?s:"";if(!c){var l=((navigator.languages&&navigator.languages[0])||navigator.language||"en").slice(0,2).toLowerCase();c=S[l]?l:"en"}try{var th=localStorage.getItem("theme");if(th===null||th==="game")th="aura";if(/^(ocean|sunset|lavender|night|casino|spin|status|aura)$/.test(th)){document.documentElement.setAttribute("data-theme",th);var ic={casino:"glow",spin:"solid",status:"thin",aura:"thin"}[th];if(ic)document.documentElement.setAttribute("data-icons",ic)}}catch(e){}try{var ly=localStorage.getItem("layout");if(ly===null||ly==="floating")ly="cam";if(/^(floating|dash|cam)$/.test(ly))document.documentElement.setAttribute("data-layout",ly)}catch(e){}window.LANGC=c;window.LSET=S[s]?s:"";document.documentElement.lang=c;document.documentElement.dir=c==="ar"?"rtl":"ltr"})()</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>lens Qr - barcode scanner and generator</title>
-<meta name="theme-color" content="#1b1b1d">
+<meta name="theme-color" content="#0b0714">
 <style>
 @font-face{font-family:"Noto Kufi Arabic";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/NotoKufiArabic-Regular.ttf") format("truetype")}
 @font-face{font-family:"Poppins";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/poppins-latin-400-normal.woff2") format("woff2")}
@@ -217,9 +217,9 @@ nav .pill:not(.on){box-shadow:none!important}
 @keyframes lqFade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#spl *{animation-duration:.01s!important;animation-delay:0s!important}}
 .sws{flex-wrap:wrap}.sws>span{flex:1 0 100%}
-.lgm .swc{width:26px;height:26px;flex:0 0 26px;padding:0;border-radius:50%;justify-content:center}
+.lgm .swc{width:23px;height:23px;flex:0 0 23px;padding:0;border-radius:50%;justify-content:center}
 .lgm .lyc{width:44px;height:34px;flex:0 0 44px;padding:0;justify-content:center}
-.sws{gap:9px}
+.sws{gap:7px}
 .sws{display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
 .sws>span{font-size:12px;color:var(--mut);flex:1}
 .swc{width:26px;height:26px;border-radius:50%;border:2px solid transparent;padding:0;cursor:pointer}
@@ -276,6 +276,38 @@ html[data-layout=cam] .pill.on{width:auto;flex-direction:row;gap:8px;padding:0 2
 html[data-layout=cam] .pill.on b{display:block;font-size:14px}
 #torch{display:none}
 html[data-layout=cam] #torch{display:flex}
+
+/* ===== Aura: dark purple glass theme ===== */
+:root[data-theme=aura]{--lc:#c69bff;--bg:#0b0714;--bg2:rgba(255,255,255,.045);--card:rgba(255,255,255,.05);--tx:#f3eeff;--mut:#a597c4;--ac:#a855f7;--onac:#fff;--bd:rgba(255,255,255,.09);--g1:#0b0714;--g2:#120a22;--sh:0 20px 44px rgba(0,0,0,.45);--tb:#0b0714;--h1:#7c3aed;--h2:#3b0f6e;--sun:#d946ef;--m1:#6d28d9;--m2:#2e1065;--m3:#a855f7;--ra:rgba(168,85,247,.30);--rb:rgba(217,70,239,.18);--gr:linear-gradient(135deg,#7c3aed,#c026d3)}
+html[data-theme=aura] body{background:radial-gradient(70% 45% at 95% 8%,rgba(147,51,234,.42),transparent 62%),radial-gradient(60% 40% at 0% 70%,rgba(192,38,211,.22),transparent 65%),radial-gradient(50% 30% at 60% 100%,rgba(99,102,241,.18),transparent 70%),#0b0714;background-attachment:fixed}
+html[data-theme=aura] .card{background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:26px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 44px rgba(0,0,0,.4)}
+html[data-theme=aura] .btn{background:var(--gr);box-shadow:0 8px 22px rgba(168,85,247,.35)}
+html[data-theme=aura] .btn.s{background:rgba(255,255,255,.06);box-shadow:none;border:1px solid rgba(255,255,255,.1);color:var(--tx)}
+html[data-theme=aura] input,html[data-theme=aura] select,html[data-theme=aura] textarea{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+html[data-theme=aura] input:focus,html[data-theme=aura] textarea:focus,html[data-theme=aura] select:focus{outline:none;border-color:#a855f7;box-shadow:0 0 0 3px rgba(168,85,247,.2)}
+html[data-theme=aura] .dt{border:1px solid rgba(255,255,255,.09);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+html[data-theme=aura] .dt:nth-child(1){background:linear-gradient(150deg,rgba(168,85,247,.55),rgba(59,15,110,.55))}
+html[data-theme=aura] .dt:nth-child(2){background:linear-gradient(150deg,rgba(217,70,239,.5),rgba(80,20,90,.55))}
+html[data-theme=aura] .dt:nth-child(3){background:linear-gradient(150deg,rgba(99,102,241,.5),rgba(30,27,75,.6))}
+html[data-theme=aura] .dt:nth-child(4){background:linear-gradient(150deg,rgba(20,184,166,.38),rgba(15,40,50,.6))}
+html[data-theme=aura] .lgm{background:rgba(22,12,38,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.09)}
+#spl{background:radial-gradient(55% 35% at 50% 42%,var(--ra),transparent 70%),var(--bg)}
+
+/* ===== Bottom bar: icons + raised gradient scan button in the middle ===== */
+html nav{display:flex;align-items:center;justify-content:space-around;gap:0!important;width:min(420px,calc(100% - 28px))!important;max-width:none!important;padding:8px 10px!important;border-radius:30px!important;background:rgba(20,14,32,.72)!important;border:1px solid rgba(255,255,255,.08)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 40px rgba(0,0,0,.45)!important;overflow:visible}
+html:not([data-theme=aura]) nav{background:var(--card)!important;border-color:var(--bd)!important}
+html nav .pill{flex:0 0 auto!important;width:52px!important;height:52px!important;padding:0!important;border-radius:18px!important;flex-direction:column!important;justify-content:center;gap:4px!important;color:var(--mut)!important}
+html nav .pill b,html nav .pill small{display:none!important}
+html nav .pill::before{display:none}
+html nav .pill.on{color:var(--lc)!important}
+html nav .pill::after{content:"";width:0;height:3px;border-radius:3px;background:var(--lc);transition:width .25s}
+html nav .pill.on::after{width:14px}
+html nav .pill .ic svg{stroke:currentColor!important;fill:none!important;filter:none!important}
+html nav #t1{order:1}html nav #t3{order:2}html nav #t2{order:3}html nav #t4{order:4}html nav #tm{order:5}
+html nav #t2{width:62px!important;height:62px!important;margin-top:-30px;border-radius:50%!important;background:var(--gr,linear-gradient(135deg,var(--ac),var(--lc)))!important;color:#fff!important;border:4px solid var(--bg);box-shadow:0 10px 26px rgba(168,85,247,.45),0 0 0 1px rgba(255,255,255,.12) inset}
+html nav #t2::after{display:none}
+html nav #t2 .ic svg{width:26px;height:26px}
+html nav #t2.on{box-shadow:0 10px 30px rgba(168,85,247,.65),0 0 22px rgba(217,70,239,.45)}
 </style>
 </head>
 <body>
@@ -336,7 +368,7 @@ html[data-layout=cam] #torch{display:flex}
 <section id="quick" class="hide"><div class="card"><div id="qkcode"></div><label>النص المشارك</label><div class="res" id="qktext"></div></div>
 <div class="acts" id="qkacts"></div></section>
 <footer class="ft">Designed by <a class="ext" href="https://www.facebook.com/melaik/">Melaik Art</a></footer>
-<nav><button id="t2" class="pill on"><i class="ic a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 12h8"/></svg></i><span><b>مسح</b><small>Scan</small></span></button><button id="t1" class="pill"><i class="ic b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M17 14v6M14 17h6"/></svg></i><span><b>إنشاء</b><small>Create</small></span></button><button id="t3" class="pill"><i class="ic mn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><span><b>أكوادي</b><small>My codes</small></span></button><button id="t4" class="pill"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><span><b>السجل</b><small>History</small></span></button></nav>
+<nav><button id="t2" class="pill on"><i class="ic a"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 12h8"/></svg></i><span><b>مسح</b><small>Scan</small></span></button><button id="t1" class="pill"><i class="ic b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M17 14v6M14 17h6"/></svg></i><span><b>إنشاء</b><small>Create</small></span></button><button id="t3" class="pill"><i class="ic mn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><span><b>أكوادي</b><small>My codes</small></span></button><button id="t4" class="pill"><i class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></i><span><b>السجل</b><small>History</small></span></button><button id="tm" class="pill" aria-label="Menu"><i class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></i><span><b>☰</b></span></button></nav>
 <div class="navbg"></div>
 </div>
 
@@ -416,7 +448,7 @@ $("dsvg").onclick=()=>save("svg");
 
 // tabs
 function tab(n){window.scrollTo(0,0);document.body.dataset.dir=n>(window.__tn||0)?"f":"b";window.__tn=n;const T={0:["lens Qr",_t("ماذا تريد أن تفعل؟")],1:[_t("منشئ الرموز"),_t("صمّم كودك بالشكل اللي يعجبك")],2:[_t("ماسح الرموز"),_t("وجّه الكاميرا نحو أي كود")],3:[_t("أكوادي"),_t("آخر ٢٠ كود عملتهم")],4:[_t("السجل"),_t("كل ما قمت بمسحه")],5:[_t("نتيجة المسح"),_t("تفاصيل الكود وما يمكنك فعله به")],6:[_t("QR سريع"),_t("حوّل النص المشارك إلى كود")]}[n];$("ttl").textContent=T[0];$("sub").textContent=T[1];[["dash",0],["gen",1],["scan",2],["mine",3],["history",4],["result",5],["quick",6]].forEach(([id,i])=>$(id).classList.toggle("hide",n!==i));[1,2,3,4].forEach(i=>$("t"+i).classList.toggle("on",n===i||(n===5&&i===2)));if(n!==2)stopCam();else startCam();if(n===3)renderMine();if(n===0)renderDash();if(n===4)renderHist()}
-$("t1").onclick=()=>{$("gen").classList.remove("pvf");tab(1)};$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);$("t4").onclick=()=>tab(4);
+$("t1").onclick=()=>{$("gen").classList.remove("pvf");tab(1)};$("t2").onclick=()=>tab(2);$("t3").onclick=()=>tab(3);$("t4").onclick=()=>tab(4);$("tm").onclick=e=>{e.stopPropagation();$("lg").click()};
 
 // scan
 let stream=null,raf=0;const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
@@ -819,8 +851,8 @@ function takeAction(){
   }catch(e){}
   return false;
 }
-const THS=[["calm","#284a41","#3b5c4c"],["ocean","#17465b","#2d86a8"],["sunset","#b23a2e","#ef6a50"],["lavender","#3f3470","#7a69c4"],["night","#151a30","#323c80"],["casino","#7e22ce","#fbbf24"],["spin","#4f46e5","#34d77b"],["status","#2c2c2f","#ffb08a"]];
-const ICS={casino:"glow",spin:"solid",status:"thin"};
+const THS=[["aura","#2a0f4d","#c026d3"],["calm","#284a41","#3b5c4c"],["ocean","#17465b","#2d86a8"],["sunset","#b23a2e","#ef6a50"],["lavender","#3f3470","#7a69c4"],["night","#151a30","#323c80"],["casino","#7e22ce","#fbbf24"],["spin","#4f46e5","#34d77b"],["status","#2c2c2f","#ffb08a"]];
+const ICS={casino:"glow",spin:"solid",status:"thin",aura:"thin"};
 function setTheme(n){
   const r=document.documentElement;
   n==="calm"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",n);
@@ -831,7 +863,7 @@ function setTheme(n){
   document.querySelectorAll(".swc").forEach(b=>b.classList.toggle("on",b.dataset.t===n));
 }
 {const w=document.createElement("div");w.className="sws";const l=document.createElement("span");l.textContent="🎨 "+_t("التصميم");w.append(l);
- let cur="status";try{cur=localStorage.getItem("theme")||"status";if(cur==="game")cur="status"}catch(e){}
+ let cur="aura";try{cur=localStorage.getItem("theme")||"aura";if(cur==="game")cur="aura"}catch(e){}
  THS.forEach(([n,a,b])=>{const c=document.createElement("button");c.className="swc";c.dataset.t=n;c.title=n;c.setAttribute("aria-label",n);c.style.background="linear-gradient(135deg,"+b+","+a+")";c.onclick=e=>{e.stopPropagation();setTheme(n)};w.append(c)});
  $("lgm").prepend(w);setTheme(cur)}
 ICON.scan=mkIc('<path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M8 12h8"/>');
@@ -888,7 +920,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,.tile");i
  b.classList.remove("bn");void b.offsetWidth;b.classList.add("bn");
  if(!b.classList.contains("pill")&&!b.classList.contains("swc")){b.classList.add("pf");clearTimeout(b._pt);b._pt=setTimeout(()=>b.classList.remove("pf"),380)}},true);
 document.addEventListener("animationend",e=>{if(e.animationName==="boing")e.target.classList.remove("bn")});
-try{const _ct=localStorage.getItem("theme")||"status";window.AndroidShare&&AndroidShare.setIcon&&AndroidShare.setIcon(_ct==="game"?"status":_ct)}catch(e){}
+try{const _ct=localStorage.getItem("theme")||"aura";window.AndroidShare&&AndroidShare.setIcon&&AndroidShare.setIcon(_ct==="game"?"aura":_ct)}catch(e){}
 const FIRST=(()=>{try{return !localStorage.getItem("onb")}catch(e){return false}})();
 function showOnb(){
   const SL=[["scan","امسح أي كود","وجّه الكاميرا نحو أي QR أو باركود وسيتم التعرف عليه فوراً، أو اختر صورة من المعرض."],

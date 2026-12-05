@@ -115,9 +115,9 @@ public class MainActivity extends BridgeActivity {
   public void onStop() {
     super.onStop();
     android.content.SharedPreferences sp = getSharedPreferences("lensqr", MODE_PRIVATE);
-    String want = sp.getString("icon_want", null), cur = sp.getString("icon_cur", "status");
+    String want = sp.getString("icon_want", null), cur = sp.getString("icon_cur", "aura");
     if (want == null || want.equals(cur)) return;
-    String[] all = {"status", "calm", "ocean", "sunset", "lavender", "night", "casino", "spin"};
+    String[] all = {"aura", "status", "calm", "ocean", "sunset", "lavender", "night", "casino", "spin"};
     android.content.pm.PackageManager pm = getPackageManager();
     boolean known = false;
     for (String t : all) if (t.equals(want)) known = true;
@@ -166,7 +166,7 @@ if (fs.existsSync(sty)) {
   let s = fs.readFileSync(sty, "utf8");
   const tag = '<style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">';
   if (s.includes(tag) && !s.includes("windowSplashScreenBackground")) {
-    s = s.replace(tag, tag + '\n        <item name="windowSplashScreenBackground">#1b1b1d</item>');
+    s = s.replace(tag, tag + '\n        <item name="windowSplashScreenBackground">#0b0714</item>');
     fs.writeFileSync(sty, s);
     console.log("Splash background color set");
   }
@@ -177,7 +177,7 @@ if (fs.existsSync(strs)) {
   fs.writeFileSync(strs, fs.readFileSync(strs, "utf8").replace(/(<string name="app_name">)[^<]*/, "$1" + name).replace(/(<string name="title_activity_main">)[^<]*/, "$1" + name));
 }
 const bgc = base + "/res/values/ic_launcher_background.xml";
-if (fs.existsSync(bgc)) fs.writeFileSync(bgc, fs.readFileSync(bgc, "utf8").replace(/#[0-9A-Fa-f]{6}/, "#1B1B1D"));
+if (fs.existsSync(bgc)) fs.writeFileSync(bgc, fs.readFileSync(bgc, "utf8").replace(/#[0-9A-Fa-f]{6}/, "#140A26"));
 
 const pkg = cfg.appId;
 const put = (p, c) => { fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, c); };
