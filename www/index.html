@@ -296,7 +296,8 @@ html[data-theme=aura] .lgm{background:rgba(22,12,38,.92);-webkit-backdrop-filter
 
 /* ===== Bottom bar: icons + raised gradient scan button in the middle ===== */
 html nav{display:flex;align-items:center;justify-content:space-around;gap:0!important;width:min(420px,calc(100% - 28px))!important;max-width:none!important;padding:8px 10px!important;border-radius:30px!important;background:rgba(20,14,32,.72)!important;border:1px solid rgba(255,255,255,.08)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 18px 40px rgba(0,0,0,.45)!important;overflow:visible}
-html:not([data-theme=aura]) nav{background:var(--card)!important;border-color:var(--bd)!important}
+html:not([data-theme=aura]) nav{background:rgba(20,20,24,.82)!important;background:color-mix(in srgb,var(--tb,#1b1b1d) 86%,#000 0%)!important;border-color:rgba(255,255,255,.1)!important}
+html:not([data-theme=aura]) nav .pill{color:rgba(255,255,255,.66)!important}html:not([data-theme=aura]) nav .pill.on{color:var(--lc)!important}html:not([data-theme=aura]) nav #t2{border-color:var(--tb,#1b1b1d)!important;box-shadow:0 10px 26px rgba(0,0,0,.4),0 0 18px color-mix(in srgb,var(--lc) 45%,transparent)!important}
 html nav .pill{flex:0 0 auto!important;width:52px!important;height:52px!important;padding:0!important;border-radius:18px!important;flex-direction:column!important;justify-content:center;gap:4px!important;color:var(--mut)!important}
 html nav .pill b,html nav .pill small{display:none!important}
 html nav .pill::before{display:none}
