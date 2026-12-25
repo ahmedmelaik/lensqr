@@ -32,6 +32,12 @@ jobs:
       - name: Create Android project (icons, widget, tile, share intents)
         run: npm run setup
 
+      - name: Use the fixed signing key and a rising version number
+        run: |
+          mkdir -p ~/.android && cp keystore/debug.keystore ~/.android/debug.keystore
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/; s/versionName \"[^\"]*\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          grep -E "versionCode|versionName" android/app/build.gradle
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon

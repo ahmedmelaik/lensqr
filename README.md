@@ -14,7 +14,7 @@ Quick Settings tile + home widget:
     Add the tile: swipe down twice > edit (pencil) > drag "Scan QR". Add the widget: long-press home screen > Widgets > lens Qr.
   - Play Store material: store/ (privacy-policy.html, listing.txt, PLAY_CHECKLIST.md)
 
-Designs: 9 built-in looks - Calm, Ocean, Sunset, Lavender, Night + 4 dark "app-style" themes with their own icon sets: Game (blue, duotone icons), Casino (purple/gold, glowing icons), Spin (violet + green, solid icons), Status (charcoal + peach, thin icons). Switch from the menu (globe icon) > Design.
+Designs: 3 styles in the Pickbook look - Soft (cream + coral, raised buttons), Matte (flat, black accents) and Aurora (dark violet glass, orange). Soft and Matte follow the phone light/dark mode. Switch from the menu (globe icon) > Design. The launcher icon follows the chosen style.
 The app contains NO ads (AdMob was removed completely).
 
 Layouts (menu 🌐 > Layout): Classic (bottom tab bar), Floating (floating icon dock + soft cards), Dashboard (home with big icon tiles + quick text-to-QR + recent scans).

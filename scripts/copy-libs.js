@@ -6,4 +6,5 @@ fs.copyFileSync("node_modules/bwip-js/dist/bwip-js-min.js", "www/libs/bwip-js-mi
 fs.copyFileSync("node_modules/@zxing/library/umd/index.min.js", "www/libs/zxing.min.js");
 fs.mkdirSync("www/fonts", { recursive: true });
 for (const w of [400, 600, 700]) fs.copyFileSync(`node_modules/@fontsource/poppins/files/poppins-latin-${w}-normal.woff2`, `www/fonts/poppins-latin-${w}-normal.woff2`);
+for (const w of [400, 500, 700]) fs.copyFileSync(`node_modules/@fontsource/ubuntu/files/ubuntu-latin-${w}-normal.woff2`, `www/fonts/ubuntu-latin-${w}-normal.woff2`);
 console.log("Libraries copied to www/libs (offline ready)");
