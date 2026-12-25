@@ -320,7 +320,7 @@ html:not([data-layout=cam]) #scan .hero{background:var(--card);box-shadow:var(--
 html:not([data-layout=cam]) #scan .deco,html:not([data-layout=cam]) .badge{display:none}
 html:not([data-layout=cam]) .view{background:#1F2321}
 html[data-theme=aurora]:not([data-layout=cam]) .view{background:#18143A}
-.line{background:var(--ac);box-shadow:0 0 10px var(--ac)}
+.line::after{background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 10px 2px color-mix(in srgb,var(--ac) 55%,transparent)}
 /* fullscreen scanner: keep camera, Pickbook buttons */
 html[data-layout=cam] #scan .hero{background:#111}
 html[data-layout=cam] #scan .btn.tile{background:rgba(20,22,21,.55)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
