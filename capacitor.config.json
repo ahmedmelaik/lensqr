@@ -1,5 +1,5 @@
 {
-  "appId": "com.myqr.app",
+  "appId": "com.mktaps.lensqr",
   "appName": "lens Qr - barcode scanner and generator",
   "webDir": "www",
   "plugins": {
