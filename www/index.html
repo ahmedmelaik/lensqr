@@ -384,6 +384,13 @@ html[data-layout=cam] #scan .btn.tile{width:50px!important;height:50px!important
 html[data-layout=cam] #scan #msg{top:calc(64px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)))}
 html nav{top:calc(50% + 28px)!important}
 html[data-layout=dash] .w{padding-left:16px!important}
+#result:not(.hide){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 14px;align-items:start;max-width:none}
+#result>#rcard{grid-column:1;grid-row:1/8;position:sticky;top:8px}
+#result>*:not(#rcard){grid-column:2}
+#rcode canvas,#rcode img,#rcode svg{max-height:calc(100vh - 190px);width:auto!important;max-width:100%}
+#res{max-height:none}
+html:not([data-layout=cam]) .frame{width:min(100%,calc(100vh - 200px),420px)!important;margin-inline:auto}
+#history,#mine{max-width:none}
 .dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .dt{aspect-ratio:auto;height:clamp(110px,calc(100vh - 220px),180px);font-size:15px}
 }
