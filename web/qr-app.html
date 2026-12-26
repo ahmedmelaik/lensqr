@@ -255,13 +255,13 @@ html[data-layout=cam] #scan .hero{position:fixed;inset:0;z-index:5;border-radius
 html[data-layout=cam] .deco,html[data-layout=cam] .badge{display:none}
 html[data-layout=cam] .frame{position:absolute;inset:0;width:100%;aspect-ratio:auto;margin:0}
 html[data-layout=cam] .view{inset:0;border-radius:0;background:transparent}
-html[data-layout=cam] .view::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);pointer-events:none;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(50% - var(--g)/2) calc(45% - var(--g)/2),calc(50% - var(--g)/2) calc(45% + var(--g)/2),calc(50% + var(--g)/2) calc(45% + var(--g)/2),calc(50% + var(--g)/2) calc(45% - var(--g)/2),calc(50% - var(--g)/2) calc(45% - var(--g)/2))}
+html[data-layout=cam] .view::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45);pointer-events:none;clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(50% - var(--g)/2) calc(var(--cy,45%) - var(--g)/2),calc(50% - var(--g)/2) calc(var(--cy,45%) + var(--g)/2),calc(50% + var(--g)/2) calc(var(--cy,45%) + var(--g)/2),calc(50% + var(--g)/2) calc(var(--cy,45%) - var(--g)/2),calc(50% - var(--g)/2) calc(var(--cy,45%) - var(--g)/2))}
 html[data-layout=cam] .c{z-index:3;right:auto;bottom:auto}
-html[data-layout=cam] .tl{left:calc(50% - var(--g)/2);top:calc(45% - var(--g)/2)}
-html[data-layout=cam] .tr{left:calc(50% + var(--g)/2 - 46px);top:calc(45% - var(--g)/2)}
-html[data-layout=cam] .bl{left:calc(50% - var(--g)/2);top:calc(45% + var(--g)/2 - 46px)}
-html[data-layout=cam] .br{left:calc(50% + var(--g)/2 - 46px);top:calc(45% + var(--g)/2 - 46px)}
-html[data-layout=cam] .line{left:calc(50% - var(--g)/2);right:auto;width:var(--g);top:calc(45% - var(--g)/2);height:var(--g)}
+html[data-layout=cam] .tl{left:calc(50% - var(--g)/2);top:calc(var(--cy,45%) - var(--g)/2)}
+html[data-layout=cam] .tr{left:calc(50% + var(--g)/2 - 46px);top:calc(var(--cy,45%) - var(--g)/2)}
+html[data-layout=cam] .bl{left:calc(50% - var(--g)/2);top:calc(var(--cy,45%) + var(--g)/2 - 46px)}
+html[data-layout=cam] .br{left:calc(50% + var(--g)/2 - 46px);top:calc(var(--cy,45%) + var(--g)/2 - 46px)}
+html[data-layout=cam] .line{left:calc(50% - var(--g)/2);right:auto;width:var(--g);top:calc(var(--cy,45%) - var(--g)/2);height:var(--g)}
 html[data-layout=cam] #scan .bar.mid{position:fixed;left:0;right:0;bottom:calc(104px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));z-index:12;justify-content:center;gap:16px;margin:0}
 html[data-layout=cam] #scan .btn.tile{flex:none;min-width:0;width:58px;height:58px;padding:0;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;border:1px solid rgba(255,255,255,.28);box-shadow:none}
 html[data-layout=cam] #scan .tile span{display:none}
@@ -365,6 +365,25 @@ html[data-theme=aurora][data-mode=light]:not([data-layout=cam]) .view{background
 .lgm{background:var(--card);border-radius:26px}
 .lgm .swc{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:1px solid var(--bd);box-shadow:var(--raise)}
 .lgm .swc.on{outline:2px solid var(--ac);outline-offset:3px}
+
+/* ===== Landscape (phone on its side) ===== */
+@media (orientation:landscape) and (max-height:620px){
+html nav{position:fixed!important;left:calc(12px + var(--safe-area-inset-left,env(safe-area-inset-left,0px)))!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;flex-direction:column!important;width:auto!important;max-width:none!important;padding:8px!important;gap:6px!important;margin:0!important}
+html nav .pill,html nav .pill.on{width:46px!important;height:46px!important;padding:0!important}
+html nav .pill.on b{display:none!important}
+.w{padding-left:calc(84px + var(--safe-area-inset-left,env(safe-area-inset-left,0px)))!important;padding-bottom:24px!important;max-width:none!important}
+h1{font-size:26px}
+#gen:not(.hide){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+#scan:not(.hide){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html[data-layout=cam]{--g:min(calc(100vh - 130px),300px);--cy:calc(50% + 26px)}
+html[data-layout=cam] #scan .bar.mid{left:auto!important;right:calc(16px + var(--safe-area-inset-right,env(safe-area-inset-right,0px)))!important;top:50%!important;bottom:auto!important;transform:translateY(-50%);flex-direction:column!important;gap:10px!important}
+html[data-layout=cam] #scan .btn.tile{width:50px!important;height:50px!important}
+html[data-layout=cam] #scan #msg{top:calc(64px + var(--safe-area-inset-top,env(safe-area-inset-top,0px)))}
+html nav{top:calc(50% + 28px)!important}
+html[data-layout=dash] .w{padding-left:16px!important}
+.dgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dt{aspect-ratio:auto;height:clamp(110px,calc(100vh - 220px),180px);font-size:15px}
+}
 </style>
 </head>
 <body>
