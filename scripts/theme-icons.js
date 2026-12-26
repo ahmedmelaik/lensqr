@@ -4,11 +4,12 @@ const fs = require("fs");
 const path = require("path");
 
 const THEMES = {
-  soft: ["#F1EDE6", "#E8714F", "#232B27"],
+  lens: ["#0E0F0D", "#D4F24A", "#FFFFFF"],
+  soft: ["#FAF8F3", "#E8714F", "#232B27"],
   matte: ["#F9F6F1", "#1B1F1C", "#1B1F1C"],
   aurora: ["#0D0B20", "#FF9D4D", "#F3EEFC"],
 };
-const DEFAULT = "soft";
+const DEFAULT = "lens";
 const LIGHT = "#F5F1EE";
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 
